@@ -16,3 +16,11 @@ One entry per day: what I built, what I learned, what to try next.
 
 **Next:**
 -
+
+---
+
+## Day 2 — 2026-12-11
+
+**Learned:**
+- Claude Code in the terminal is much better now than it was a year ago. Planning to make it my go-to.
+- Code review is something I haven't done while creating stuff in Claude Code. I need to do this more to be a serious developer.
