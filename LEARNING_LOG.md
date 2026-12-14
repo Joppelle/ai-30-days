@@ -24,3 +24,10 @@ One entry per day: what I built, what I learned, what to try next.
 **Learned:**
 - Claude Code in the terminal is much better now than it was a year ago. Planning to make it my go-to.
 - Code review is something I haven't done while creating stuff in Claude Code. I need to do this more to be a serious developer.
+
+---
+
+## Day 4 — 2026-12-14 — miniagent
+
+**Learned:**
+- How coding agents work, was a great articulation of what I have been missing in the last few months.
