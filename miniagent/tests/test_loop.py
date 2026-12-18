@@ -13,7 +13,8 @@ def tool_use(id_, name, input_):
 
 
 def resp(stop_reason, *blocks):
-    return SimpleNamespace(stop_reason=stop_reason, content=list(blocks))
+    usage = SimpleNamespace(input_tokens=100, output_tokens=50)
+    return SimpleNamespace(stop_reason=stop_reason, content=list(blocks), usage=usage)
 
 
 class FakeClient:
@@ -35,7 +36,7 @@ def test_end_turn_returns_text_after_one_call():
     assert len(client.calls) == 1
     assert client.calls[0]["messages"] == [{"role": "user", "content": "hello"}]
     assert client.calls[0]["model"] == "claude-opus-5-5"
-    assert {t["name"] for t in client.calls[0]["tools"]} == {"read_file", "list_dir", "run_python"}
+    assert {t["name"] for t in client.calls[0]["tools"]} == {"read_file", "list_dir", "run_python", "write_note", "read_notes"}
 
 
 def test_tool_use_runs_tool_and_sends_result(tmp_path, monkeypatch):
@@ -76,8 +77,8 @@ def test_stops_after_20_rounds(tmp_path, monkeypatch):
     forever = [resp("tool_use", tool_use(f"t{i}", "list_dir", {"path": "."})) for i in range(100)]
     client = FakeClient(forever)
     out = agent.run_agent("loop", client)
-    assert len(client.calls) == 20
-    assert "20 rounds" in out
+    assert len(client.calls) == agent.MAX_ROUNDS
+    assert f"{agent.MAX_ROUNDS} rounds" in out
 
 
 def test_refusal_returns_message_without_running_tools(tmp_path, monkeypatch):
