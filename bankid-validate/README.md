@@ -78,4 +78,6 @@ uv run --group dev pytest      # tests
 uv build                        # sdist + wheel
 ```
 
+In Claude Code, a hook (`.claude/hooks/run_pytest.py`) runs the tests after every file edit in this folder and shows Claude any failures. It is registered both here and in the repo root's `.claude/settings.json`, so it works from either starting folder.
+
 Built test-first: tests in `tests/` were written and shown failing before the implementation.
